@@ -115,13 +115,6 @@ Column types are sent to the server exactly as declared: precision, scale,
 length, per-level nullability, and `ROW` field names all round-trip losslessly
 through `CreateTable` and `GetTableInfo`.
 
-:::note Arrow escape hatch
-If you already have an `arrow::Schema`, pass it directly with
-`fluss::Schema::FromArrow(arrow_schema, /*primary_keys=*/{"id"})`. It's
-equivalent — the native factories above lower to the same Arrow types
-internally, without pulling Arrow into your code.
-:::
-
 ## GenericRow Setters
 
 `SetInt32` is used for `TinyInt`, `SmallInt`, and `Int` columns. For `TinyInt` and `SmallInt`, the value is validated at write time — an error is returned if it overflows the column's range (e.g., \[-128, 127\] for `TinyInt`, \[-32768, 32767\] for `SmallInt`).
